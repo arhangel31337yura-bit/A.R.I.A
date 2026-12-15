@@ -1,0 +1,171 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0 auto;
+  background: #0a1019;
+  color: #d7e3ef;
+  font:
+    14px "Segoe UI",
+    sans-serif;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 22px;
+  max-width: 1450px;
+}
+header,
+.row,
+form,
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+}
+header {
+  padding: 18px 0;
+  border-bottom: 1px solid #273449;
+  font-size: 19px;
+  color: #50e7ee;
+}
+small {
+  display: block;
+  color: #aab9c9;
+  font: 11px sans-serif;
+  letter-spacing: 1px;
+  margin: 6px 0 0 34px;
+}
+#status,
+b,
+#indicator,
+center {
+  color: #56e6ea;
+  font-size: 13px;
+}
+main {
+  display: grid;
+  grid-template-columns: 19% 81%;
+  min-height: 0;
+  flex: 1;
+  padding: 16px 0;
+}
+article {
+  overflow: auto;
+  padding-right: 6px;
+}
+nav button {
+  display: block;
+  text-align: left;
+  background: none;
+  width: 95%;
+  margin-bottom: 7px;
+}
+button,
+input,
+select,
+textarea,
+.panel,
+footer .row span {
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 10px;
+  background: #142131;
+  color: inherit;
+  font: inherit;
+  min-width: 0;
+}
+button {
+  cursor: pointer;
+  font-size: 13px;
+}
+button:hover,
+.on,
+form button {
+  background: #12333f;
+  color: #68f6fc;
+  border-color: #246370;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  margin: 5px 0 10px;
+  border-color: #253748;
+}
+textarea {
+  resize: vertical;
+}
+label {
+  display: block;
+  color: #9eb4ca;
+  margin-top: 8px;
+}
+.preview {
+  display: grid;
+  place-items: center;
+  height: clamp(160px, 36vh, 540px);
+  margin-top: 8px;
+  background: radial-gradient(ellipse, #163342, #0b1420 70%);
+  border-radius: 14px;
+  overflow: hidden;
+}
+video,
+#empty {
+  grid-area: 1/1;
+}
+video {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+#empty,
+p,
+#size {
+  color: #99afc4;
+}
+canvas {
+  width: 100%;
+  height: 12vh;
+}
+#caption {
+  color: #dae4ee;
+  line-height: 1.55;
+  margin-top: 6px;
+}
+footer {
+  border-top: 1px solid #223044;
+  padding: 6px 0 14px;
+}
+footer .row span {
+  flex: 1;
+  font-size: 13px;
+}
+form input {
+  margin: 6px 0;
+}
+.controls {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+#notice,
+#stop {
+  color: #ffb298;
+}
+#chat {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+#ptt {
+  touch-action: none;
+  user-select: none;
+}
+h2 {
+  font-weight: 500;
+}
+button + button {
+  margin-left: 3px;
+}
