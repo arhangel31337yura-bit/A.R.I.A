@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data:; media-src 'self' blob:"
+  /><title>A.R.I.A. Desktop</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <strong>◈　A.R.I.A.<small>DESKTOP INTELLIGENCE SYSTEM</small></strong
+    ><span id="status">● ОФЛАЙН</span>
+  </header>
+  <main>
+    <nav id="nav"></nav>
+    <article>
+      <section data-name="Главная">
+        <div class="panel">
+          <div class="row">
+            <b id="source">ПРЕДПРОСМОТР</b><span id="size"></span>
+          </div>
+          <div class="preview">
+            <video muted autoplay></video
+            ><span id="empty">Выберите окно или монитор в разделе «Экран»</span>
+          </div>
+        </div>
+        <canvas id="wave" width="600" height="106"></canvas>
+        <center id="mode">Ожидание</center>
+        <center id="caption"></center>
+      </section>
+      <section data-name="Экран">
+        <h2>Источник изображения</h2>
+        <div class="row">
+          <select id="sources"></select
+          ><button id="refresh">Обновить</button>
+        </div>
+        <select id="fps">
+          <option value="4">Экономичный · по запросу</option>
+          <option value="12">Стандартный · изменения раз в 3 с</option>
+          <option value="24">Активный · изменения раз в секунду</option>
+        </select>
+        <p>
+          Во время сеанса ИИ получает кадры выбранного источника. Для смены
+          режима перезапустите захват.
+        </p>
+        <button id="capture">Включить захват</button>
+        <button id="snap">Отправить детальный кадр</button>
+      </section>
+      <section data-name="Диалог">
+        <h2>Диалог</h2>
+        <div id="chat"></div>
+      </section>
+      <section data-name="Проекты">
+        <h2>Строительство</h2>
+        <select id="projects"></select
+        ><button id="new">＋ Проект</button><button id="delete">Удалить</button>
+        <div id="fields"></div>
+      </section>
+      <section data-name="Память">
+        <h2>Долговременная память</h2>
+        <p>
+          Записи, база знаний и текущий проект передаются при подключении. После
+          правок переподключитесь.
+        </p>
+        <textarea
+          id="memory"
+          rows="9"
+          placeholder="Что нужно помнить между игровыми сессиями?"
+        ></textarea
+        ><button id="clear">Очистить память</button>
+      </section>
+      <section data-name="База знаний">
+        <h2>Minecraft · HBM</h2>
+        <p>Добавьте проверенные рецепты, версии модов и правила сервера.</p>
+        <textarea id="knowledge" rows="12"></textarea>
+      </section>
+      <section data-name="Настройки">
+        <h2>Подключение</h2>
+        <select id="provider">
+          <option value="google">Google Gemini Live</option>
+          <option value="openai">OpenAI Realtime</option>
+        </select>
+        <input
+          type="password"
+          id="key"
+          autocomplete="off"
+          placeholder="API-ключ"
+        /><button id="store">Сохранить ключ</button
+        ><button id="forget">Забыть</button
+        ><button id="check">Проверить модель</button>
+        <label>Модель<input id="model" /></label
+        ><label>Голос<input id="voice" placeholder="Kore / marin" /></label>
+        <textarea
+          id="instructions"
+          placeholder="Инструкции ассистенту"
+        ></textarea>
+        <h3>Звук</h3>
+        <button id="devices">Обновить устройства</button
+        ><select id="input"></select
+        ><select id="output"></select>
+        <label>Громкость<input id="volume" type="range" value="80" /></label
+        ><label
+          >Чувствительность<input id="gain" type="range" max="200" value="100"
+        /></label>
+        <h3>Бюджет в долларах</h3>
+        <p>
+          Локальная оценка по заданным вами ставкам. Учитывается вся минута
+          соединения пропорционально времени. Ноль отключает лимит. Реальный
+          счёт зависит от токенов провайдера.
+        </p>
+        <div id="rates"></div>
+        <p id="usage"></p>
+        <h3>Глобальные клавиши</h3>
+        <div id="keys"></div>
+        <button id="bind">Применить клавиши</button>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <div id="notice" role="status"></div>
+    <form>
+      <input
+        id="question"
+        placeholder="Спросите A.R.I.A. о проекте…"
+        required
+      /><button>Отправить ↗</button>
+    </form>
+    <div class="row">
+      <span id="latency">Отклик　—</span><span id="cost"></span
+      ><span id="indicator">Захват выключен</span>
+    </div>
+    <div class="controls">
+      <button id="connect">Подключить ИИ</button
+      ><button id="mic">Микрофон</button><button id="ptt">Удерживать</button
+      ><button id="screen">Экран</button><button id="overlay">Оверлей</button
+      ><button id="private">Приватность</button
+      ><button id="stop">■ Стоп</button>
+    </div>
+  </footer>
+  <script src="protocol.js"></script>
+  <script src="ui.js"></script>
+</html>

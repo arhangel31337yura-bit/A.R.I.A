@@ -1,0 +1,44 @@
+{
+  "name": "aria",
+  "version": "0.1.0",
+  "description": "A.R.I.A. Desktop",
+  "main": "index.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test.js",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arhangel31337yura-bit/A.R.I.A.git"
+  },
+  "keywords": [],
+  "author": "ARIA",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/arhangel31337yura-bit/A.R.I.A/issues"
+  },
+  "homepage": "https://github.com/arhangel31337yura-bit/A.R.I.A#readme",
+  "dependencies": {
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "electron": "^40.10.6",
+    "electron-builder": "^26.18.0",
+    "prettier": "^3.10.3"
+  },
+  "private": true,
+  "build": {
+    "appId": "io.aria.desktop",
+    "productName": "ARIA",
+    "files": [
+      "*.html",
+      "*.css",
+      "*.js",
+      "!test.js"
+    ],
+    "win": {
+      "signAndEditExecutable": false
+    }
+  }
+}
