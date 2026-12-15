@@ -20,3 +20,30 @@ test("key never in prompt", () =>
       "SECRET",
     ),
   ));
+test("OpenAI audio is appended as PCM", () => {
+  assert.deepEqual(packets("openai", "audio", "AAA="), [
+    { type: "input_audio_buffer.append", audio: "AAA=" },
+  ]);
+});
+test("Gemini text and picture use separate inputs", () => {
+  assert.deepEqual(packets("google", "text", "Привет"), [
+    { realtimeInput: { text: "Привет" } },
+  ]);
+  assert.equal(
+    packets("google", "video", "img")[0].realtimeInput.video.mimeType,
+    "image/jpeg",
+  );
+});
+test("OpenAI receives the selected voice and project", () => {
+  const { session } = setup({
+    provider: "openai",
+    voice: "cedar",
+    context: "Мир 2",
+  });
+  assert.equal(session.audio.output.voice, "cedar");
+  assert.match(session.instructions, /Мир 2/);
+});
+test("first frame and insignificant noise", () => {
+  assert(changed([0, 5, 0, 0], null));
+  assert(!changed([0, 8, 0, 0], [0, 10, 0, 0]));
+});
